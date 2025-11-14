@@ -7,10 +7,22 @@ import { VerticalGraph } from "./VerticalGraph";
 const Holdings = () => {
   const [allHoldings, setAllHoldings] = useState([]);
 
+  // useEffect(() => {
+  //   axios.get("http://localhost:3002/allHoldings").then((res) => {
+  //     // console.log(res.data);
+  //     setAllHoldings(res.data);
+  //   });
+  // }, []);
+
+  // dashboard/src/components/Holdings.js
   useEffect(() => {
-    axios.get("http://localhost:3002/allHoldings").then((res) => {
-      // console.log(res.data);
+    axios.get(`${process.env.REACT_APP_BACKEND_URL}/allHoldings`, {
+      withCredentials: true  // ✅ ADD THIS
+    }).then((res) => {
       setAllHoldings(res.data);
+    }).catch((err) => {
+      console.error("Error fetching holdings:", err);
+      // Handle error (maybe redirect to login)
     });
   }, []);
 

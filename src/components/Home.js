@@ -17,7 +17,7 @@ const Home = () => {
         console.log("🔍 Sending verify request...");
 
         const { data } = await axios.post(
-          "http://localhost:3002/",
+          `${process.env.REACT_APP_BACKEND_URL}/`, // ✅ BACKEND_URL from .env
           {},
           { withCredentials: true }
         );
@@ -29,12 +29,12 @@ const Home = () => {
           setIsVerified(true); // ✅ verified user
         } else {
           removeCookie("token");
-          window.location.href = "http://localhost:3000/login";
+          window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`; // ✅ FRONTEND_URL from .env 
         }
       } catch (err) {
         console.error("Auth check failed:", err);
         removeCookie("token");
-        window.location.href = "http://localhost:3000/login";
+        window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`; // ✅ FRONTEND_URL from .env 
       } finally {
         setLoading(false);
       }
@@ -45,7 +45,7 @@ const Home = () => {
 
   const handleLogout = () => {
     removeCookie("token");
-    window.location.href = "http://localhost:3000/login";
+    window.location.href = `${process.env.REACT_APP_FRONTEND_URL}/login`; // ✅ FRONTEND_URL from .env 
   };
 
   if (loading) {

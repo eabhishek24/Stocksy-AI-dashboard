@@ -11,16 +11,32 @@ const BuyActionWindow = ({ uid }) => {
   const [stockQuantity, setStockQuantity] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
 
-  const handleBuyClick = () => {
-    axios.post("http://localhost:3002/newOrder", {
-      name: uid,
-      qty: stockQuantity,
-      price: stockPrice,
-      mode: "BUY",
-    });
+  // const handleBuyClick = () => {
+  //   axios.post("http://localhost:3002/newOrder", {
+  //     name: uid,
+  //     qty: stockQuantity,
+  //     price: stockPrice,
+  //     mode: "BUY",
+  //   });
 
-    GeneralContext.closeBuyWindow();
-  };
+  //   GeneralContext.closeBuyWindow();
+  // };
+
+  // dashboard/src/components/BuyActionWindow.js
+const handleBuyClick = () => {
+  axios.post(`${process.env.REACT_APP_BACKEND_URL}/newOrder`, {
+    name: uid,
+    qty: stockQuantity,
+    price: stockPrice,
+    mode: "BUY",
+  }, {
+    withCredentials: true  // ✅ ADD THIS
+  }).catch((err) => {
+    console.error("Error creating order:", err);
+  });
+
+  GeneralContext.closeBuyWindow();
+};
 
   const handleCancelClick = () => {
     GeneralContext.closeBuyWindow();
